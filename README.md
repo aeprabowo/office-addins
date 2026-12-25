@@ -1,4 +1,4 @@
-# Paket Netlify — AI Office + ExpertAI
+# Addons AI Office + ExpertAI
 
 Situs: **https://office-ai-addins.netlify.app** · Bot pembelian: **@expertapibot**
 
