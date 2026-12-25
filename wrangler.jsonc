@@ -5,6 +5,10 @@
   "name": "office-addins",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Buang sisa file lama (Pages) dari folder situs sebelum diunggah, bila masih ada di repositori.
+  "build": {
+    "command": "node -e \"for (const f of ['site/_worker.js','site/_routes.json']) { try { require('fs').unlinkSync(f); console.log('dihapus dari build: ' + f); } catch (e) {} }\""
+  },
   "assets": {
     "directory": "site",
     "binding": "ASSETS",
