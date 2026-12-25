@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Satu add-in untuk Word, Excel, dan PowerPoint (Office 2016 ke atas, Microsoft 365, dan Office di web).
+  Jika di-hosting di alamat lain, GANTI semua "https://ai-office-addins.pages.dev" dengan alamat HTTPS Anda (tombol unduh manifest di dashboard melakukannya otomatis).
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>ea9bd5aa-4f83-4ab9-8ca5-9d6cc9ba6534</Id>
+  <Version>1.13.0.0</Version>
+  <ProviderName>Pribadi</ProviderName>
+  <DefaultLocale>id-ID</DefaultLocale>
+  <DisplayName DefaultValue="AI Office"/>
+  <Description DefaultValue="Baca dan tulis dokumen Word, Excel, dan PowerPoint dengan AI."/>
+  <IconUrl DefaultValue="https://ai-office-addins.pages.dev/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://ai-office-addins.pages.dev/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://ai-office-addins.pages.dev/"/>
+  <AppDomains>
+    <AppDomain>https://ai-office-addins.pages.dev</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+    <Host Name="Workbook"/>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://ai-office-addins.pages.dev/taskpane"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Taskpane.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="AIOffice.Group">
+                <Label resid="Group.Label"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="AIOffice.OpenPane">
+                  <Label resid="Button.Label"/>
+                  <Supertip><Title resid="Button.Label"/><Description resid="Button.Tooltip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>AIOfficePane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
+                </Control>
+                <Control xsi:type="Menu" id="AIOffice.Quick">
+                  <Label resid="Menu.Label"/>
+                  <Supertip><Title resid="Menu.Label"/><Description resid="Menu.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Items>
+                    <Item id="AIOffice.Quick.aioWordFix">
+                      <Label resid="aioWordFix.Label"/>
+                      <Supertip><Title resid="aioWordFix.Label"/><Description resid="aioWordFix.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordFix</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioWordParaphrase">
+                      <Label resid="aioWordParaphrase.Label"/>
+                      <Supertip><Title resid="aioWordParaphrase.Label"/><Description resid="aioWordParaphrase.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordParaphrase</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioWordFormal">
+                      <Label resid="aioWordFormal.Label"/>
+                      <Supertip><Title resid="aioWordFormal.Label"/><Description resid="aioWordFormal.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordFormal</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioWordSummary">
+                      <Label resid="aioWordSummary.Label"/>
+                      <Supertip><Title resid="aioWordSummary.Label"/><Description resid="aioWordSummary.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordSummary</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioWordContinue">
+                      <Label resid="aioWordContinue.Label"/>
+                      <Supertip><Title resid="aioWordContinue.Label"/><Description resid="aioWordContinue.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordContinue</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioWordTranslate">
+                      <Label resid="aioWordTranslate.Label"/>
+                      <Supertip><Title resid="aioWordTranslate.Label"/><Description resid="aioWordTranslate.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordTranslate</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioAsk">
+                      <Label resid="aioAsk.Label"/>
+                      <Supertip><Title resid="aioAsk.Label"/><Description resid="aioAsk.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioAsk</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+          <ExtensionPoint xsi:type="ContextMenu">
+            <OfficeMenu id="ContextMenuText">
+              <Control xsi:type="Menu" id="AIOffice.Ctx">
+                  <Label resid="Ctx.Label"/>
+                  <Supertip><Title resid="Ctx.Label"/><Description resid="Menu.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Items>
+                    <Item id="AIOffice.Ctx.aioWordFix">
+                      <Label resid="aioWordFix.Label"/>
+                      <Supertip><Title resid="aioWordFix.Label"/><Description resid="aioWordFix.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordFix</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioWordParaphrase">
+                      <Label resid="aioWordParaphrase.Label"/>
+                      <Supertip><Title resid="aioWordParaphrase.Label"/><Description resid="aioWordParaphrase.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordParaphrase</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioWordFormal">
+                      <Label resid="aioWordFormal.Label"/>
+                      <Supertip><Title resid="aioWordFormal.Label"/><Description resid="aioWordFormal.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordFormal</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioWordSummary">
+                      <Label resid="aioWordSummary.Label"/>
+                      <Supertip><Title resid="aioWordSummary.Label"/><Description resid="aioWordSummary.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordSummary</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioWordContinue">
+                      <Label resid="aioWordContinue.Label"/>
+                      <Supertip><Title resid="aioWordContinue.Label"/><Description resid="aioWordContinue.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordContinue</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioWordTranslate">
+                      <Label resid="aioWordTranslate.Label"/>
+                      <Supertip><Title resid="aioWordTranslate.Label"/><Description resid="aioWordTranslate.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioWordTranslate</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioAsk">
+                      <Label resid="aioAsk.Label"/>
+                      <Supertip><Title resid="aioAsk.Label"/><Description resid="aioAsk.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioAsk</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+            </OfficeMenu>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Taskpane.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="AIOffice.Group">
+                <Label resid="Group.Label"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="AIOffice.OpenPane">
+                  <Label resid="Button.Label"/>
+                  <Supertip><Title resid="Button.Label"/><Description resid="Button.Tooltip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>AIOfficePane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
+                </Control>
+                <Control xsi:type="Menu" id="AIOffice.Quick">
+                  <Label resid="Menu.Label"/>
+                  <Supertip><Title resid="Menu.Label"/><Description resid="Menu.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Items>
+                    <Item id="AIOffice.Quick.aioXlFormula">
+                      <Label resid="aioXlFormula.Label"/>
+                      <Supertip><Title resid="aioXlFormula.Label"/><Description resid="aioXlFormula.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlFormula</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioXlFill">
+                      <Label resid="aioXlFill.Label"/>
+                      <Supertip><Title resid="aioXlFill.Label"/><Description resid="aioXlFill.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlFill</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioXlChart">
+                      <Label resid="aioXlChart.Label"/>
+                      <Supertip><Title resid="aioXlChart.Label"/><Description resid="aioXlChart.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlChart</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioXlExplain">
+                      <Label resid="aioXlExplain.Label"/>
+                      <Supertip><Title resid="aioXlExplain.Label"/><Description resid="aioXlExplain.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlExplain</FunctionName></Action>
+                    </Item><Item id="AIOffice.Quick.aioAsk">
+                      <Label resid="aioAsk.Label"/>
+                      <Supertip><Title resid="aioAsk.Label"/><Description resid="aioAsk.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioAsk</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+          <ExtensionPoint xsi:type="ContextMenu">
+            <OfficeMenu id="ContextMenuCell">
+              <Control xsi:type="Menu" id="AIOffice.Ctx">
+                  <Label resid="Ctx.Label"/>
+                  <Supertip><Title resid="Ctx.Label"/><Description resid="Menu.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Items>
+                    <Item id="AIOffice.Ctx.aioXlFormula">
+                      <Label resid="aioXlFormula.Label"/>
+                      <Supertip><Title resid="aioXlFormula.Label"/><Description resid="aioXlFormula.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlFormula</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioXlFill">
+                      <Label resid="aioXlFill.Label"/>
+                      <Supertip><Title resid="aioXlFill.Label"/><Description resid="aioXlFill.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlFill</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioXlChart">
+                      <Label resid="aioXlChart.Label"/>
+                      <Supertip><Title resid="aioXlChart.Label"/><Description resid="aioXlChart.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlChart</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioXlExplain">
+                      <Label resid="aioXlExplain.Label"/>
+                      <Supertip><Title resid="aioXlExplain.Label"/><Description resid="aioXlExplain.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioXlExplain</FunctionName></Action>
+                    </Item><Item id="AIOffice.Ctx.aioAsk">
+                      <Label resid="aioAsk.Label"/>
+                      <Supertip><Title resid="aioAsk.Label"/><Description resid="aioAsk.Tip"/></Supertip>
+                      <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>aioAsk</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+            </OfficeMenu>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Taskpane.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="AIOffice.Group">
+                <Label resid="Group.Label"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="AIOffice.OpenPane">
+                  <Label resid="Button.Label"/>
+                  <Supertip><Title resid="Button.Label"/><Description resid="Button.Tooltip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>AIOfficePane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://ai-office-addins.pages.dev/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://ai-office-addins.pages.dev/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://ai-office-addins.pages.dev/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://ai-office-addins.pages.dev/commands"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://ai-office-addins.pages.dev/taskpane"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="AI Office siap dipakai"/>
+        <bt:String id="Group.Label" DefaultValue="AI"/>
+        <bt:String id="Button.Label" DefaultValue="AI Office"/>
+        <bt:String id="Menu.Label" DefaultValue="Aksi cepat AI"/>
+        <bt:String id="Ctx.Label" DefaultValue="AI Office"/>
+        <bt:String id="aioWordFix.Label" DefaultValue="Perbaiki tata bahasa"/>
+        <bt:String id="aioWordParaphrase.Label" DefaultValue="Parafrase"/>
+        <bt:String id="aioWordFormal.Label" DefaultValue="Jadikan formal"/>
+        <bt:String id="aioWordSummary.Label" DefaultValue="Ringkas seleksi"/>
+        <bt:String id="aioWordContinue.Label" DefaultValue="Lanjutkan tulisan"/>
+        <bt:String id="aioWordTranslate.Label" DefaultValue="Terjemahkan"/>
+        <bt:String id="aioAsk.Label" DefaultValue="Tanya AI…"/>
+        <bt:String id="aioXlFormula.Label" DefaultValue="Buat rumus…"/>
+        <bt:String id="aioXlFill.Label" DefaultValue="Isi kolom dengan AI…"/>
+        <bt:String id="aioXlChart.Label" DefaultValue="Buat grafik"/>
+        <bt:String id="aioXlExplain.Label" DefaultValue="Jelaskan data"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Klik tombol AI Office di tab Home untuk membuka panel, atau klik kanan teks/sel untuk aksi cepat AI."/>
+        <bt:String id="Button.Tooltip" DefaultValue="Buka panel AI untuk membaca, meringkas, dan menulis langsung di file ini."/>
+        <bt:String id="Menu.Tip" DefaultValue="Aksi AI langsung pada teks atau sel yang diseleksi, tanpa membuka panel."/>
+        <bt:String id="aioWordFix.Tip" DefaultValue="Perbaiki ejaan dan tata bahasa teks yang diseleksi (langsung diganti)."/>
+        <bt:String id="aioWordParaphrase.Tip" DefaultValue="Tulis ulang teks yang diseleksi agar lebih jelas."/>
+        <bt:String id="aioWordFormal.Tip" DefaultValue="Ubah teks yang diseleksi menjadi bahasa formal."/>
+        <bt:String id="aioWordSummary.Tip" DefaultValue="Ringkas teks yang diseleksi; hasil ditampilkan dulu."/>
+        <bt:String id="aioWordContinue.Tip" DefaultValue="Tulis 1–2 paragraf lanjutan setelah seleksi."/>
+        <bt:String id="aioWordTranslate.Tip" DefaultValue="Terjemahkan teks yang diseleksi (Indonesia ↔ Inggris)."/>
+        <bt:String id="aioAsk.Tip" DefaultValue="Ketik perintah bebas; AI membaca seleksi atau seluruh dokumen."/>
+        <bt:String id="aioXlFormula.Tip" DefaultValue="Jelaskan kebutuhan; rumus ditulis ke sel kosong dan diperiksa otomatis."/>
+        <bt:String id="aioXlFill.Tip" DefaultValue="Proses setiap baris data yang diseleksi dan tulis hasilnya di kolom baru."/>
+        <bt:String id="aioXlChart.Tip" DefaultValue="Buat grafik yang paling tepat dari data yang diseleksi."/>
+        <bt:String id="aioXlExplain.Tip" DefaultValue="Analisis singkat data yang diseleksi."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

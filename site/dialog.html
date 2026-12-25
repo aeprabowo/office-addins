@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Office</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px "Segoe UI", system-ui, sans-serif; color: #1f1f1f; background: #fff; }
+  .wrap { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 14px 16px; gap: 10px; }
+  h1 { font-size: 16px; margin: 0; }
+  .hint { color: #616161; font-size: 12.5px; margin: 0; }
+  textarea { flex: 1; min-height: 90px; resize: none; font: inherit; padding: 8px; border: 1px solid #c8c8c8; border-radius: 6px; }
+  #text { flex: 1; overflow: auto; white-space: pre-wrap; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px; background: #fafafa; }
+  .row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid #c8c8c8; background: #fff; cursor: pointer; }
+  button.primary { background: #5b3fd6; border-color: #5b3fd6; color: #fff; }
+  @media (prefers-color-scheme: dark) { html, body { background: #1f1f1f; color: #eee; } #text { background: #2a2a2a; border-color: #444; } textarea, button { background: #2a2a2a; color: #eee; border-color: #555; } .hint { color: #aaa; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">AI Office</h1>
+  <p class="hint" id="hint"></p>
+  <textarea id="prompt" hidden></textarea>
+  <div id="text" hidden></div>
+  <div class="row" id="btns"></div>
+</div>
+<script>
+(function () {
+  function q(k) { var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; }
+  function el(id) { return document.getElementById(id); }
+  function send(o) { try { Office.context.ui.messageParent(JSON.stringify(o)); } catch (e) {} }
+  function btn(label, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; b.onclick = fn; el("btns").appendChild(b); return b; }
+  function copy(t) {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  function init() {
+    var mode = q("mode");
+    el("title").textContent = q("title") || "AI Office";
+    el("hint").textContent = q("hint");
+    if (mode === "ask") {
+      var p = el("prompt"); p.hidden = false; p.placeholder = q("ph"); p.value = q("last"); p.focus(); p.select();
+      var go = function () { if (p.value.replace(/\s/g, "")) send({ prompt: p.value }); };
+      p.onkeydown = function (e) { if (e.key === "Enter" && (e.ctrlKey || !e.shiftKey)) { e.preventDefault(); go(); } };
+      btn("Batal", "", function () { send({ prompt: "" }); });
+      btn("Kirim", "primary", go);
+    } else {
+      var t = ""; try { t = localStorage.getItem("aioffice:dlgText") || ""; } catch (e) {}
+      var box = el("text"); box.hidden = false; box.textContent = t;
+      var names = { after: "Sisipkan setelah seleksi", replace: "Ganti seleksi", copy: "Salin" };
+      var list = (q("btns") || "").split(",").filter(Boolean);
+      list.forEach(function (k) {
+        var b = btn(names[k] || k, k === list[0] ? "primary" : "", function () {
+          if (k === "copy") { copy(t); b.textContent = "Disalin ✓"; return; }
+          send({ action: k });
+        });
+      });
+      btn("Tutup", list.length ? "" : "primary", function () { send({ action: "close" }); });
+    }
+  }
+  if (window.Office && Office.onReady) Office.onReady(init); else document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>

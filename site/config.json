@@ -1,0 +1,81 @@
+{
+  "brand": "AI Office",
+  "author": "Dr. Andri Eko Prabowo, S.Pd., M.Pd.",
+  "version": "1.13.1",
+  "purchaseUrl": "https://t.me/expertapibot",
+  "purchaseLabel": "Beli token ExpertAI",
+  "priceText": "",
+  "premiumExperts": [
+    {
+      "id": "reviewer-jurnal",
+      "name": "Reviewer Artikel Ilmiah",
+      "desc": "Menilai naskah seperti reviewer jurnal bereputasi (SINTA/Scopus) dan memberi saran perbaikan.",
+      "hosts": [
+        "word",
+        "none"
+      ]
+    },
+    {
+      "id": "metodologi",
+      "name": "Ahli Metodologi Penelitian",
+      "desc": "Membantu merancang dan memeriksa desain, populasi-sampel, instrumen, dan teknik analisis.",
+      "hosts": [
+        "word",
+        "none"
+      ]
+    },
+    {
+      "id": "modul-ajar",
+      "name": "Penyusun Modul Ajar Kurikulum Merdeka",
+      "desc": "Menyusun modul ajar, alur tujuan pembelajaran, LKPD, dan asesmen sesuai Kurikulum Merdeka.",
+      "hosts": [
+        "word",
+        "powerpoint",
+        "none"
+      ]
+    },
+    {
+      "id": "soal-rubrik",
+      "name": "Pembuat Soal & Rubrik Penilaian",
+      "desc": "Membuat soal HOTS, kisi-kisi, kunci jawaban, dan rubrik penilaian.",
+      "hosts": [
+        "word",
+        "excel",
+        "none"
+      ]
+    },
+    {
+      "id": "analis-data",
+      "name": "Analis Data & Statistik",
+      "desc": "Menganalisis data, membuat grafik beserta interpretasinya, memilih uji statistik, dan menyusun rumus Excel.",
+      "hosts": [
+        "excel",
+        "word",
+        "none"
+      ]
+    },
+    {
+      "id": "desain-presentasi",
+      "name": "Desainer Presentasi",
+      "desc": "Membuat slide berdesain, merapikan tata letak, menerapkan tema ke slide pilihan atau seluruh presentasi, dan memberi saran desain.",
+      "hosts": [
+        "powerpoint",
+        "word",
+        "none"
+      ]
+    },
+    {
+      "id": "penulis-abstrak",
+      "name": "Penulis Abstrak & Publikasi",
+      "desc": "Menyusun abstrak, judul, kata kunci, dan terjemahan akademik Inggris yang natural.",
+      "hosts": [
+        "word",
+        "none"
+      ]
+    }
+  ],
+  "telegramBot": "expertapibot",
+  "donateUrl": "https://duit.andrieko.my.id/donasi.php?p=ai-office",
+  "donateLabel": "Dukung pengembangan",
+  "donateText": "AI Office gratis dipakai. Jika bermanfaat, dukung pengembangannya lewat donasi."
+}

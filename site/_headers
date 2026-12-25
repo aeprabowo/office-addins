@@ -1,0 +1,29 @@
+# Header untuk Cloudflare Pages (dan Netlify). Panel & konfigurasi selalu versi terbaru.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: no-cache
+/index
+  Cache-Control: no-cache
+/taskpane
+  Cache-Control: no-cache
+/taskpane.html
+  Cache-Control: no-cache
+/commands
+  Cache-Control: no-cache
+/commands.html
+  Cache-Control: no-cache
+/dialog
+  Cache-Control: no-cache
+/dialog.html
+  Cache-Control: no-cache
+/config.json
+  Cache-Control: no-cache
+/manifest.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: no-cache
+/download/*
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment
