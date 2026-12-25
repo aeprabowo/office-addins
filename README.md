@@ -187,6 +187,9 @@ Unduhan teks lengkap referensi akses terbuka: panel mencoba mengunduh langsung d
 - **Installer**: saat diunduh dari situs Cloudflare, `_worker.js` menempelkan `AIOHOST:<alamat situs>` di 256 byte terakhir file; installer membacanya dan langsung memakai alamat itu. Bila diunduh dari Netlify/GitHub Pages, installer membaca alamat unduhan yang dicatat Windows (Zone.Identifier) dan menampilkannya untuk dikonfirmasi. Bila keduanya tidak ada, pengguna mengetik alamatnya. Pemasangan massal tetap bisa: `AIOffice-Setup.exe /S /URL=https://alamat-situs`.
 - Catatan: pemeriksaan CRC installer dimatikan agar alamat bisa ditempelkan.
 
+### Bila proyek Cloudflare dibuat sebagai **Worker** (bukan Pages)
+File `wrangler.jsonc` di akar repositori sudah mengatur semuanya: situs = folder `site`, `_worker.js` hanya berjalan untuk `/api/*`, `/manifest.xml`, dan installer; `site/.assetsignore` mencegah kode worker ikut terbit. Di pengaturan build Worker: *Build command* kosong, *Deploy command* `npx wrangler deploy`. Nama di `wrangler.jsonc` (`office-addins`) harus sama dengan nama Worker di Cloudflare. Alamatnya menjadi `https://office-addins.<nama-akun>.workers.dev`.
+
 ### Satu repositori GitHub → tiga situs
 Unggah seluruh isi paket ini ke repositori GitHub **publik** (folder `site/` sudah berisi hasil build; tidak ada kunci rahasia).
 1. **Cloudflare Pages (utama)**: Workers & Pages → Create application → Pages → **Import an existing Git repository** → pilih repositori → *Framework preset*: None, *Build command*: kosong, *Build output directory*: `site` → Save and Deploy. Setiap unggahan ke GitHub otomatis terbit. (Proyek "Drag and drop" tidak bisa diubah ke Git; buat proyek baru, atau hapus proyek lama bila ingin memakai nama yang sama.)

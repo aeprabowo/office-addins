@@ -1,0 +1,14 @@
+// Pengaturan Cloudflare Workers (dipakai bila proyek dibuat sebagai Worker yang terhubung ke GitHub).
+// Situs = folder "site". _worker.js hanya dijalankan untuk proxy AI, manifest, dan installer; file lain dilayani langsung (gratis, tanpa batas).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "office-addins",
+  "main": "site/_worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/manifest.xml", "/download/AIOffice-Setup.exe"]
+  },
+  "observability": { "enabled": true }
+}
